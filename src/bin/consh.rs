@@ -184,16 +184,18 @@ struct Cli {
     icls_max_iter: usize,
     /// Tikhonov (L2) penalty weight on the WM fODF coefficients with l ≥ 2; the
     /// l=0 term and the GM/CSF amplitudes are not penalized. 0 (default) leaves
-    /// only the non-negativity constraint. A positive value damps the
-    /// ill-conditioned high-order terms that make peaks in crossing regions
-    /// unstable; values of 0.1–5 are typical.
+    /// only the non-negativity constraint. A positive value shrinks the
+    /// high-order terms, and with them the peak amplitudes. Leaving it at 0 is
+    /// recommended; see the ConSH page of the user guide.
     #[arg(long, default_value_t = 0.0)]
     wm_ridge: f64,
     /// Choose the WM penalty weight per voxel: the largest weight on an internal
     /// path (0 to 8) whose residual stays within this fraction of the
-    /// unpenalized fit's. 0 (default) is off. Damps ambiguous crossings while
-    /// leaving well-determined single-fiber voxels sharp; values of 0.02–0.10
-    /// are typical. Takes precedence over --wm-ridge.
+    /// unpenalized fit's. 0 (default) is off, which is recommended: at 0.03
+    /// the largest peak was 17–24% lower where the white-matter signal is weak
+    /// and 7–14% fewer voxels held two or more fibers, for a small gain in
+    /// repeatability (see the ConSH page of the user guide). Takes precedence
+    /// over --wm-ridge.
     #[arg(long, default_value_t = 0.0)]
     wm_ridge_anchor: f64,
     /// Scale the WM penalty by each l ≥ 2 coefficient's own diagonal of HᵀH, so

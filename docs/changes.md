@@ -1,5 +1,15 @@
 # Changes
 
+## Unreleased
+
+- The documentation no longer suggests values for the ConSH white-matter
+  penalty (`--wm-ridge`, `--wm-ridge-anchor`). It stays off by default, and
+  the ConSH page of the user guide now reports what it costs: at a fraction of
+  0.03 the largest peak is 17–24% lower where the white-matter signal is weak
+  and 7–14% fewer voxels hold two or more fibers, for a small gain in
+  repeatability. Without the penalty, ConSH peak amplitudes on multi-shell
+  data match MRtrix3 multi-shell multi-tissue CSD within 0.003.
+
 ## 0.3.1
 
 - Peaks written to ODX no longer hold the same fibre twice. The peak finder

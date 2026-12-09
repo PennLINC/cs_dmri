@@ -196,7 +196,9 @@ class ConshModel:
         units, the default); ``False`` keeps the per-voxel S/S0 scale.
     wm_ridge, wm_ridge_anchor, wm_ridge_relative
         L2 penalty on the WM fODF coefficients with l ≥ 2 (see ``consh
-        --help``).
+        --help``). Off by default, which is recommended: the penalty lowers
+        peak amplitudes where the white-matter signal is weak and merges
+        crossings.
     bvec_frame : {"auto", "world", "image"}
         Frame of the WM fODF SH. ``"auto"``: world RAS when an affine is known.
     """

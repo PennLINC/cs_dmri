@@ -92,10 +92,59 @@ subarachnoid CSF, non-brain tissue inside the mask) the tissue responses cannot
 reproduce it, and without this compartment the excess is assigned to the
 white-matter fODF.
 
-An optional L2 penalty on the white-matter coefficients with l ≥ 2 stabilizes
-peaks in crossing regions: with one weight for all voxels (`wm_ridge`), or with
-the weight chosen per voxel as the largest that keeps the residual within a
-given fraction of the unpenalized fit (`wm_ridge_anchor`).
+### The white-matter penalty
+
+An L2 penalty on the white-matter coefficients with l ≥ 2 is available: with
+one weight for all voxels (`wm_ridge`, `--wm-ridge`), or with the weight chosen
+per voxel as the largest that keeps the residual within a given fraction of the
+unpenalized fit (`wm_ridge_anchor`, `--wm-ridge-anchor`). `wm_ridge_relative`
+scales the weight so that one setting means the same across acquisitions. The
+penalty is off by default, and we recommend leaving it off.
+
+The per-voxel penalty was evaluated with relative scaling at fractions from
+0.01 to 0.25, on repeated sessions of three participants who each had a
+multi-shell scan and sparse non-shelled scans, and of a fourth with a dense
+Cartesian scan and sparse subsets of it. All scores are in cerebral white
+matter and between different sessions. The means over the three participants:
+
+| Scan | Fraction | Repeatability | Agreement | Crossings recovered | Voxels with ≥ 2 fibers | Peak amplitude, weak voxels |
+|---|---|---|---|---|---|---|
+| Multi-shell | 0 | 0.933 | 0.933 | 83% | 35% | 1.00 |
+| | 0.01 | 0.938 | 0.935 | 80% | 33% | 1.00 |
+| | 0.03 | 0.947 | 0.935 | 74% | 30% | 0.82 |
+| | 0.05 | 0.952 | 0.934 | 69% | 28% | 0.76 |
+| | 0.10 | 0.960 | 0.929 | 61% | 24% | 0.67 |
+| Sparse non-shelled | 0 | 0.882 | 0.861 | 75% | 35% | 1.00 |
+| | 0.01 | 0.887 | 0.864 | 74% | 34% | 0.98 |
+| | 0.03 | 0.895 | 0.868 | 71% | 32% | 0.83 |
+| | 0.05 | 0.901 | 0.870 | 68% | 31% | 0.77 |
+| | 0.10 | 0.910 | 0.870 | 63% | 28% | 0.69 |
+
+Repeatability is the angular correlation between the fODFs of the same scan in
+two sessions, at the same setting. Agreement is the angular correlation with
+the unpenalized multi-shell scan of another session. Crossings recovered is the
+share of that scan's voxels with two or more fibers in which the fit also has
+two or more. The last column is the largest peak relative to no penalty, in
+voxels where it is 0.10 to 0.30 without the penalty.
+
+Repeatability rises with every increase of the penalty, up to the largest
+fraction tested, as it does for any smoothing, so it cannot select a setting.
+Agreement with the unpenalized multi-shell scan gains 0.002 to 0.009 at its
+best, and the direction of the largest peak changes by less than 0.1°. Against
+that, at 0.03 the fit recovers 4 to 9 percentage points fewer crossings, 7 to
+14% fewer voxels hold two or more fibers, and the largest peak is 17 to 24%
+lower where the white-matter signal is weak. Peaks above 0.40 were unchanged
+in the three participants with multi-shell scans.
+
+The loss of amplitude is what separates ConSH from multi-shell multi-tissue CSD
+on the same data. Against MRtrix3 `dwi2fod msmt_csd` fits of the multi-shell
+scan (10 sessions), the largest peak of the unpenalized ConSH fit differed by
+less than 0.003 in every amplitude band (median over voxels). At 0.03 it was
+0.055 lower where the MRtrix3 peak is 0.10 to 0.30, and within 0.005 above
+0.40. Anything that
+thresholds the fODF amplitude, such as tractography seeding and stopping or
+fixel detection, therefore treats a penalized fit differently at the edge of
+white matter.
 
 ## Gradient nonlinearity
 
