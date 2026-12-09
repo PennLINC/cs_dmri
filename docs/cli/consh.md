@@ -88,12 +88,12 @@ Options:
           [default: 2000]
 
       --wm-ridge <WM_RIDGE>
-          Tikhonov (L2) penalty weight on the WM fODF coefficients with l ≥ 2; the l=0 term and the GM/CSF amplitudes are not penalized. 0 (default) leaves only the non-negativity constraint. A positive value damps the ill-conditioned high-order terms that make peaks in crossing regions unstable; values of 0.1–5 are typical
+          Tikhonov (L2) penalty weight on the WM fODF coefficients with l ≥ 2; the l=0 term and the GM/CSF amplitudes are not penalized. 0 (default) leaves only the non-negativity constraint. A positive value shrinks the high-order terms, and with them the peak amplitudes. Leaving it at 0 is recommended; see the ConSH page of the user guide
           
           [default: 0]
 
       --wm-ridge-anchor <WM_RIDGE_ANCHOR>
-          Choose the WM penalty weight per voxel: the largest weight on an internal path (0 to 8) whose residual stays within this fraction of the unpenalized fit's. 0 (default) is off. Damps ambiguous crossings while leaving well-determined single-fiber voxels sharp; values of 0.02–0.10 are typical. Takes precedence over --wm-ridge
+          Choose the WM penalty weight per voxel: the largest weight on an internal path (0 to 8) whose residual stays within this fraction of the unpenalized fit's. 0 (default) is off, which is recommended: at 0.03 the largest peak was 17–24% lower where the white-matter signal is weak and 7–14% fewer voxels held two or more fibers, for a small gain in repeatability (see the ConSH page of the user guide). Takes precedence over --wm-ridge
           
           [default: 0]
 
